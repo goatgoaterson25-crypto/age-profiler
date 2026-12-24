@@ -4,7 +4,7 @@ BT="$ANDROID_HOME/build-tools/34.0.0"
 AJ="$ANDROID_HOME/platforms/android-34/android.jar"
 rm -rf build && mkdir -p build/classes build/gen
 "$BT/aapt2" compile --dir app/src/main/res -o build/res.zip
-"$BT/aapt2" link -o build/unsigned.apk -I "$AJ" --manifest app/src/main/AndroidManifest.xml --java build/gen build/res.zip
+"$BT/aapt2" link --min-sdk-version 24 --target-sdk-version 34 --version-code 1 --version-name 1.0 -o build/unsigned.apk -I "$AJ" --manifest app/src/main/AndroidManifest.xml --java build/gen build/res.zip
 javac -source 17 -target 17 -cp "$AJ" -d build/classes $(find app/src/main/java build/gen -name "*.java")
 "$BT/d8" --lib "$AJ" --output build build/classes/com/myhub/ageprofiler/*.class
 cd build && zip -j unsigned.apk classes.dex && cd ..
